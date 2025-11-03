@@ -110,3 +110,45 @@ create table chat_segment (
   key idx_conversation_id (conversation_id),
   key idx_segment_type (segment_type)
 ) engine=innodb auto_increment=50000 default charset=utf8 comment = '对话片段表';
+
+-- ----------------------------
+-- 7、AI角色表
+-- ----------------------------
+drop table if exists ai_role;
+create table ai_role (
+  role_id bigint(20) not null auto_increment comment '角色ID',
+  role_name varchar(100) not null comment '角色名称',
+  role_description varchar(500) default '' comment '角色描述',
+  role_persona text comment '角色人设（如：职场导师、心理咨询师、创意伙伴）',
+  status char(1) default '0' comment '角色状态（0正常 1禁用）',
+  conversation_style char(1) default '0' comment '对话风格（0学术严谨 1方言口语 2幽默风趣 3正式商务）',
+  priority int(11) default 0 comment '角色优先级（用于多角色对话时的发言顺序）',
+  create_time datetime comment '创建时间',
+  update_time datetime comment '更新时间',
+  primary key (role_id),
+  unique key uk_role_name (role_name),
+  key idx_status (status),
+  key idx_priority (priority)
+) engine=innodb auto_increment=60000 default charset=utf8 comment = 'AI角色表';
+
+-- ----------------------------
+-- 8、会话角色关联表
+-- ----------------------------
+drop table if exists chat_conversation_role;
+create table chat_conversation_role (
+  association_id bigint(20) not null auto_increment comment '关联ID',
+  conversation_id bigint(20) not null comment '会话ID',
+  role_id bigint(20) not null comment '角色ID',
+  is_active char(1) default '1' comment '是否活跃（0不活跃 1活跃）',
+  create_time datetime comment '创建时间',
+  primary key (association_id),
+  unique key uk_conversation_role (conversation_id, role_id),
+  key idx_conversation_id (conversation_id),
+  key idx_role_id (role_id)
+) engine=innodb auto_increment=70000 default charset=utf8 comment = '会话角色关联表';
+
+-- ----------------------------
+-- 修改对话消息表，添加角色ID字段
+-- ----------------------------
+alter table chat_message add column role_id bigint(20) default null comment '角色ID（AI角色发送的消息才会有值）';
+alter table chat_message add key idx_role_id (role_id);

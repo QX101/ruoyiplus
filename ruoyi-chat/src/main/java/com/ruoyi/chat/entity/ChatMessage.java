@@ -46,6 +46,9 @@ public class ChatMessage extends BaseEntity
     
     /** 对话风格（0学术严谨 1方言口语 2幽默风趣 3正式商务） */
     private String conversationStyle;
+    
+    /** 角色ID（AI角色发送的消息才会有值） */
+    private Long roleId;
 
     public Long getMessageId()
     {
@@ -156,5 +159,15 @@ public class ChatMessage extends BaseEntity
     public void setConversationStyle(String conversationStyle)
     {
         this.conversationStyle = conversationStyle;
+    }
+
+    public Long getRoleId()
+    {
+        return roleId;
+    }
+
+    public void setRoleId(Long roleId)
+    {
+        this.roleId = roleId;
     }
 }
