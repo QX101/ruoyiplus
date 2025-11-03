@@ -20,7 +20,7 @@ public class ChatMessage extends BaseEntity
     /** 发送者类型（0用户 1系统） */
     private String senderType;
 
-    /** 消息类型（0文本 1图像描述 2文件内容） */
+    /** 消息类型（0文本 1图像描述 2文件内容 3语音转文本） */
     private String messageType;
 
     /** 消息内容 */
@@ -28,6 +28,24 @@ public class ChatMessage extends BaseEntity
 
     /** 相关文件路径 */
     private String filePath;
+    
+    /** 图片描述（用于存储图片识别结果） */
+    private String imageDescription;
+    
+    /** 语音转文本内容 */
+    private String voiceText;
+    
+    /** 情绪分析结果（如：高兴、悲伤、愤怒等） */
+    private String emotion;
+    
+    /** 识别到的实体（如：人物、地点、物体等） */
+    private String entities;
+    
+    /** 提取的关键词 */
+    private String keywords;
+    
+    /** 对话风格（0学术严谨 1方言口语 2幽默风趣 3正式商务） */
+    private String conversationStyle;
 
     public Long getMessageId()
     {
@@ -87,5 +105,56 @@ public class ChatMessage extends BaseEntity
     public void setFilePath(String filePath)
     {
         this.filePath = filePath;
+    }
+
+    public String getImageDescription() {
+        return imageDescription;
+    }
+
+    public void setImageDescription(String imageDescription) {
+        this.imageDescription = imageDescription;
+    }
+
+    public String getVoiceText() {
+        return voiceText;
+    }
+
+    public void setVoiceText(String voiceText) {
+        this.voiceText = voiceText;
+    }
+
+    public String getEmotion() {
+        return emotion;
+    }
+
+    public void setEmotion(String emotion) {
+        this.emotion = emotion;
+    }
+
+    public String getEntities() {
+        return entities;
+    }
+
+    public void setEntities(String entities) {
+        this.entities = entities;
+    }
+
+    public String getKeywords() {
+        return keywords;
+    }
+
+    public void setKeywords(String keywords)
+    {
+        this.keywords = keywords;
+    }
+    
+    public String getConversationStyle()
+    {
+        return conversationStyle;
+    }
+    
+    public void setConversationStyle(String conversationStyle)
+    {
+        this.conversationStyle = conversationStyle;
     }
 }

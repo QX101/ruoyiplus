@@ -7,6 +7,7 @@ create table chat_conversation (
   user_id int(11) not null comment '用户ID',
   conversation_name varchar(200) default '' comment '会话名称',
   status char(1) default '0' comment '会话状态（0正常 1关闭）',
+  conversation_style char(1) default '0' comment '对话风格（0学术严谨 1方言口语 2幽默风趣 3正式商务）',
   create_time datetime comment '创建时间',
   update_time datetime comment '更新时间',
   primary key (conversation_id)
@@ -30,6 +31,7 @@ create table chat_message (
   voice_duration int(11) default 0 comment '语音时长（秒）',
   sender_type char(1) not null comment '发送者类型（0用户 1系统）',
   status char(1) default '0' comment '消息状态（0正常 1删除）',
+  conversation_style char(1) default '0' comment '对话风格（0学术严谨 1方言口语 2幽默风趣 3正式商务）',
   create_time datetime comment '创建时间',
   primary key (message_id),
   key idx_conversation_id (conversation_id),

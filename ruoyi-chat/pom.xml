@@ -93,6 +93,13 @@
             <version>1.2.83</version>
         </dependency>
         
+        <!-- 百度AI开放平台SDK -->
+        <dependency>
+            <groupId>com.baidu.aip</groupId>
+            <artifactId>java-sdk</artifactId>
+            <version>4.16.16</version>
+        </dependency>
+        
         <!-- 日志处理 -->
         <dependency>
             <groupId>org.slf4j</groupId>
