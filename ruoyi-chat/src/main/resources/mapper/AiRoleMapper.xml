@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ruoyi.chat.mapper.AiRoleMapper">
+    
+    <resultMap type="com.ruoyi.chat.entity.AiRole" id="AiRoleResult">
+        <id property="roleId" column="role_id" />
+        <result property="roleName" column="role_name" />
+        <result property="roleDescription" column="role_description" />
+        <result property="rolePersona" column="role_persona" />
+        <result property="status" column="status" />
+        <result property="conversationStyle" column="conversation_style" />
+        <result property="priority" column="priority" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+    
+    <sql id="selectAiRoleVo">
+        select role_id, role_name, role_description, role_persona, status, conversation_style, priority, create_time, update_time from ai_role
+    </sql>
+    
+    <select id="selectAiRoleById" parameterType="Long" resultMap="AiRoleResult">
+        <include refid="selectAiRoleVo" />
+        where role_id = #{roleId}
+    </select>
+    
+    <select id="selectAiRoleList" parameterType="com.ruoyi.chat.entity.AiRole" resultMap="AiRoleResult">
+        <include refid="selectAiRoleVo" />
+        <where>
+            <if test="roleName != null and roleName != ''">
+                and role_name like concat('%', #{roleName}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+            <if test="conversationStyle != null and conversationStyle != ''">
+                and conversation_style = #{conversationStyle}
+            </if>
+        </where>
+        order by priority asc, create_time desc
+    </select>
+    
+    <insert id="insertAiRole" parameterType="com.ruoyi.chat.entity.AiRole">
+        insert into ai_role
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="roleName != null and roleName != ''">role_name,</if>
+            <if test="roleDescription != null and roleDescription != ''">role_description,</if>
+            <if test="rolePersona != null and rolePersona != ''">role_persona,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="conversationStyle != null and conversationStyle != ''">conversation_style,</if>
+            <if test="priority != null">priority,</if>
+            create_time,
+            update_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="roleName != null and roleName != ''">#{roleName},</if>
+            <if test="roleDescription != null and roleDescription != ''">#{roleDescription},</if>
+            <if test="rolePersona != null and rolePersona != ''">#{rolePersona},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="conversationStyle != null and conversationStyle != ''">#{conversationStyle},</if>
+            <if test="priority != null">#{priority},</if>
+            sysdate(),
+            sysdate()
+        </trim>
+    </insert>
+    
+    <update id="updateAiRole" parameterType="com.ruoyi.chat.entity.AiRole">
+        update ai_role
+        <set>
+            <if test="roleName != null and roleName != ''">role_name = #{roleName},</if>
+            <if test="roleDescription != null and roleDescription != ''">role_description = #{roleDescription},</if>
+            <if test="rolePersona != null and rolePersona != ''">role_persona = #{rolePersona},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="conversationStyle != null and conversationStyle != ''">conversation_style = #{conversationStyle},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            update_time = sysdate()
+        </set>
+        where role_id = #{roleId}
+    </update>
+    
+    <delete id="deleteAiRoleById" parameterType="Long">
+        delete from ai_role where role_id = #{roleId}
+    </delete>
+    
+    <delete id="deleteAiRoleByIds" parameterType="Long[]">
+        delete from ai_role where role_id in
+        <foreach item="roleId" collection="array" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+    </delete>
+    
+    <select id="selectActiveAiRoles" resultMap="AiRoleResult">
+        <include refid="selectAiRoleVo" />
+        where status = '0'
+        order by priority asc, create_time desc
+    </select>
+    
+    <select id="selectAiRolesByConversationId" parameterType="Long" resultMap="AiRoleResult">
+        select a.role_id, a.role_name, a.role_description, a.role_persona, a.status, a.conversation_style, a.priority, a.create_time, a.update_time
+        from ai_role a
+        join chat_conversation_role ccr on a.role_id = ccr.role_id
+        where ccr.conversation_id = #{conversationId} and ccr.is_active = '1' and a.status = '0'
+        order by a.priority asc
+    </select>
+    
+    <insert id="addRoleToConversation" parameterType="java.util.Map">
+        insert into chat_conversation_role(conversation_id, role_id, is_active, create_time)
+        values(#{conversationId}, #{roleId}, '1', sysdate())
+    </insert>
+    
+    <delete id="removeRoleFromConversation" parameterType="java.util.Map">
+        delete from chat_conversation_role
+        where conversation_id = #{conversationId} and role_id = #{roleId}
+    </delete>
+    
+    <update id="activateRoleInConversation" parameterType="java.util.Map">
+        update chat_conversation_role
+        set is_active = '1'
+        where conversation_id = #{conversationId} and role_id = #{roleId}
+    </update>
+    
+    <update id="deactivateRoleInConversation" parameterType="java.util.Map">
+        update chat_conversation_role
+        set is_active = '0'
+        where conversation_id = #{conversationId} and role_id = #{roleId}
+    </update>
+</mapper>

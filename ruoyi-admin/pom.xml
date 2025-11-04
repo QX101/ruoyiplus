@@ -47,6 +47,13 @@
             <artifactId>ruoyi-framework</artifactId>
             <version>${ruoyi.version}</version>
         </dependency>
+        
+        <!-- PDF模块-->
+        <dependency>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-pdf</artifactId>
+            <version>${ruoyi.version}</version>
+        </dependency>
 
         <!--mysql驱动-->
         <dependency>
@@ -66,15 +73,14 @@
         </dependency>
     </dependencies>
 
-    <!--
     <build>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-					<fork>true</fork>
-				</configuration>
+			<fork>true</fork>
+		</configuration>
                 <executions>
                     <execution>
                         <goals>
@@ -91,10 +97,9 @@
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                     <warName>${artifactId}</warName>
                 </configuration>   
-		   </plugin>   
+	   </plugin>   
         </plugins>
         <finalName>${artifactId}</finalName>
     </build>
-        -->
 
 </project>
